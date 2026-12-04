@@ -96,7 +96,7 @@ export default function ProductDetailPage() {
     const totalMessage = `\n\n*Total: ₦${(product.price * quantity).toLocaleString()}*`
 
     const fullMessage = encodeURIComponent(
-      `Hi! I'd like to order from ${business.name}:\n\n${message}${totalMessage}\n\nMy details:\nName: \nAddress: \nPhone: `
+      `Hi! I'd like to order from ${business.name}:\n\n${message}${totalMessage} `
     )
 
     const whatsappUrl = `https://wa.me/${business.whatsapp_number.replace(/\D/g, '')}?text=${fullMessage}`
