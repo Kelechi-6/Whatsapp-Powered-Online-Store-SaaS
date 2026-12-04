@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
+import { Lilita_One } from 'next/font/google'
 import {
   ShoppingBag,
   Search,
@@ -16,6 +17,8 @@ import {
   Share2,
   Check
 } from 'lucide-react'
+
+const lilitaOne = Lilita_One({ weight: '400', subsets: ['latin'], display: 'swap' })
 
 function ProductCard({ product, slug, primaryColor, copied, onShare, onAddToCart, onOpen }) {
   return (
@@ -303,7 +306,7 @@ export default function StorefrontClient({ business, products, slug }) {
               {business.name.charAt(0).toUpperCase()}
             </div>
             <div>
-              <strong>{business.name}</strong>
+              <strong className={lilitaOne.className} style={{ fontSize: '18px' }}>{business.name}</strong>
               <small>{business.location || 'Online Store'}</small>
             </div>
           </div>
