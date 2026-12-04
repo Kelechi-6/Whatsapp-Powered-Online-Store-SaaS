@@ -273,7 +273,7 @@ export default function StorefrontClient({ business, products, slug }) {
     const totalMessage = `\n\n*Total: ₦${cartTotal.toLocaleString()}*`
 
     const fullMessage = encodeURIComponent(
-      `Hi! I'd like to order from ${business.name}:\n\n${message}${totalMessage} `
+      `Hi! I'd like to order from ${business.name}:\n\n${message}${totalMessage}`
     )
 
     const whatsappUrl = `https://wa.me/${business.whatsapp_number.replace(/\D/g, '')}?text=${fullMessage}`
