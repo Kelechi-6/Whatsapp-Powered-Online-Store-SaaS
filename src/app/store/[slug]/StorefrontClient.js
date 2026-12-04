@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
-import { Lilita_One } from 'next/font/google'
+import { Lilita_One, Cormorant_Garamond } from 'next/font/google'
 import {
   ShoppingBag,
   Search,
@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 
 const lilitaOne = Lilita_One({ weight: '400', subsets: ['latin'], display: 'swap' })
+const cormorantGaramond = Cormorant_Garamond({ weight: ['400', '700'], subsets: ['latin'], display: 'swap', })
 
 function ProductCard({ product, slug, primaryColor, copied, onShare, onAddToCart, onOpen }) {
   return (
@@ -331,7 +332,7 @@ export default function StorefrontClient({ business, products, slug }) {
             <span className="hero-tag" style={{ backgroundColor: primaryColor }}>
               Welcome to our store
             </span>
-            <h1>{business.name}</h1>
+            <h1 className={cormorantGaramond.className}>{business.name}</h1>
             {business.description && <p>{business.description}</p>}
           </div>
         </section>
