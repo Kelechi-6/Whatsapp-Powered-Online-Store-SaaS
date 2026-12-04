@@ -16,7 +16,6 @@ import {
   Share2,
   Check
 } from 'lucide-react'
-import { FadeIn, StaggeredFadeIn } from '../../../components/ScrollAnimation'
 
 function ProductCard({ product, slug, primaryColor, copied, onShare, onAddToCart, onOpen }) {
   return (
@@ -297,7 +296,7 @@ export default function StorefrontClient({ business, products, slug }) {
     <main className="store-shell" style={{
       '--primary-color': primaryColor
     }}>
-      <FadeIn>
+      <>
         <nav className="store-nav">
           <div className="store-brand">
             <div className="store-avatar" style={{ backgroundColor: primaryColor }}>
@@ -309,7 +308,7 @@ export default function StorefrontClient({ business, products, slug }) {
             </div>
           </div>
         </nav>
-      </FadeIn>
+      </>
 
       {/* Floating Cart Button */}
       {cartCount > 0 && (
@@ -323,7 +322,7 @@ export default function StorefrontClient({ business, products, slug }) {
         </button>
       )}
 
-      <FadeIn delay={100}>
+      <>
         <section className="store-hero">
           <div className="hero-content">
             <span className="hero-tag" style={{ backgroundColor: primaryColor }}>
@@ -333,9 +332,9 @@ export default function StorefrontClient({ business, products, slug }) {
             {business.description && <p>{business.description}</p>}
           </div>
         </section>
-      </FadeIn>
+      </>
 
-      <FadeIn delay={150}>
+      <>
         <section className="store-content">
           <div className="store-filters">
             <div className="search-bar">
@@ -364,14 +363,14 @@ export default function StorefrontClient({ business, products, slug }) {
             </div>
           </div>
         </section>
-      </FadeIn>
+      </>
 
       {/* Featured Products Section */}
       {customization?.showFeaturedProducts && customization.featuredProductIds && customization.featuredProductIds.length > 0 && (
-        <FadeIn delay={200}>
+        <>
           <section style={{ marginBottom: '32px', width: 'min(1120px, calc(100% - 48px))', margin: '0 auto 32px' }}>
             <h2 style={{ marginBottom: '16px', fontSize: '20px', fontWeight: '600' }}>Featured Products</h2>
-            <StaggeredFadeIn staggerDelay={100}>
+            <>
               <div className="products-grid">
                 {filteredProducts.filter(p => customization.featuredProductIds.includes(p.id)).map(product => (
                   <ProductCard
@@ -386,17 +385,17 @@ export default function StorefrontClient({ business, products, slug }) {
                   />
                 ))}
               </div>
-            </StaggeredFadeIn>
+            </>
           </section>
-        </FadeIn>
+        </>
       )}
 
       {/* New Arrivals Section */}
       {customization?.showNewArrivals && customization.newArrivalProductIds && customization.newArrivalProductIds.length > 0 && (
-        <FadeIn delay={250}>
+        <>
           <section style={{ marginBottom: '32px', width: 'min(1120px, calc(100% - 48px))', margin: '0 auto 32px' }}>
             <h2 style={{ marginBottom: '16px', fontSize: '20px', fontWeight: '600' }}>New Arrivals</h2>
-            <StaggeredFadeIn staggerDelay={100}>
+            <>
               <div className="products-grid">
                 {filteredProducts.filter(p => customization.newArrivalProductIds.includes(p.id)).map(product => (
                   <ProductCard
@@ -411,13 +410,13 @@ export default function StorefrontClient({ business, products, slug }) {
                   />
                 ))}
               </div>
-            </StaggeredFadeIn>
+            </>
           </section>
-        </FadeIn>
+        </>
       )}
 
       {/* All Products */}
-      <FadeIn delay={300}>
+      <>
         <section style={{ marginBottom: '32px', width: 'min(1120px, calc(100% - 48px))', margin: '0 auto 32px' }}>
           <h2 style={{ marginBottom: '16px', fontSize: '20px', fontWeight: '600' }}>All Products</h2>
           {filteredProducts.length === 0 ? (
@@ -427,7 +426,7 @@ export default function StorefrontClient({ business, products, slug }) {
               <p>Try adjusting your search or filters.</p>
             </div>
           ) : (
-            <StaggeredFadeIn staggerDelay={100}>
+            <>
               <div className="products-grid">
                 {filteredProducts.map(product => (
                   <ProductCard
@@ -442,14 +441,14 @@ export default function StorefrontClient({ business, products, slug }) {
                   />
                 ))}
               </div>
-            </StaggeredFadeIn>
+            </>
           )}
         </section>
-      </FadeIn>
+      </>
 
       {/* About Section */}
       {customization?.showAboutSection && business.description && (
-        <FadeIn delay={350}>
+        <>
           <section style={{
             background: '#f9fafb',
             padding: '32px',
@@ -461,12 +460,12 @@ export default function StorefrontClient({ business, products, slug }) {
             <h2 style={{ marginBottom: '12px', fontSize: '20px', fontWeight: '600' }}>About {business.name}</h2>
             <p style={{ color: '#6b7280', lineHeight: '1.6' }}>{business.description}</p>
           </section>
-        </FadeIn>
+        </>
       )}
 
       {/* Contact Section */}
       {customization?.showContactSection && (
-        <FadeIn delay={400}>
+        <>
           <section style={{
             background: primaryColor,
             color: 'white',
@@ -501,7 +500,7 @@ export default function StorefrontClient({ business, products, slug }) {
               Chat on WhatsApp
             </a>
           </section>
-        </FadeIn>
+        </>
       )}
 
       {cartOpen && (

@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import { getStorefrontBusiness, getStorefrontProducts } from '../../lib/storefront'
-import StorefrontClient from './StorefrontClient'
+import StorefrontClient from '../../../app/store/[slug]/StorefrontClient'
 
 export const revalidate = 60
 
